@@ -1,75 +1,35 @@
-# Private 2-Person Encrypted Ephemeral Messenger
+# Private Chat — Real-Time Messaging Prototype
 
-A private, zero-footprint 2-person communication suite with end-to-end PIN verification, real-time presence, WebSockets, WebRTC P2P voice calling, disappearing audio messages with interactive waveforms, and low-data mobile optimizations.
+A web application prototype for creating two-person chat rooms, with a React client and an Express/WebSocket server. The repository also contains Firebase-related configuration and rules, QR scanning dependencies, and Web Push support.
 
----
+## Stack
 
-## 🚀 Deployment Guide
+- React 19, TypeScript, Vite
+- Express and `ws` WebSocket server
+- Firebase client SDK and Firestore rules
+- Web Push and QR scanning packages
 
-This app is a **Full-Stack Application** featuring:
-- **Client (React 19 + Tailwind CSS + Vite)**
-- **Backend (Node.js Express + WebSocket Server in `server.ts`)**
+## Run locally
 
-> ⚠️ **Important Hosting Note:**
-> Platforms like **Netlify** or **GitHub Pages** only host static HTML/CSS/JS files and do **not** run Node.js WebSocket background processes. If deployed as a purely static site without a Node backend, API calls like `/api/rooms` will return Netlify's fallback `index.html` (causing `Unexpected token '<', "<!DOCTYPE "` errors).
-
-To run this app properly, deploy it using any of the following platforms:
-
----
-
-### Option 1: Deploy to Render (Recommended & Free)
-1. Push this repository to **GitHub**.
-2. Go to [Render.com](https://render.com) and click **New + > Web Service**.
-3. Connect your GitHub repository.
-4. Set the following settings:
-   - **Environment**: `Node`
-   - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm run start`
-   - **Port**: `3000` (or leave default, bound to `0.0.0.0`)
-5. Click **Create Web Service**. Your app is live with full WebSocket support!
-
----
-
-### Option 2: Deploy to Railway (Zero Configuration)
-1. Push this repository to **GitHub**.
-2. Go to [Railway.app](https://railway.app) and click **New Project > Deploy from GitHub repo**.
-3. Select your repository. Railway will automatically detect `package.json`, build the frontend, and start `node dist/server.cjs`.
-
----
-
-### Option 3: Deploy with Docker / Cloud Run / VPS
-A `Dockerfile` is included in the root directory:
-
-```bash
-# Build Docker image
-docker build -t private-chat .
-
-# Run container on port 3000
-docker run -p 3000:3000 private-chat
-```
-
----
-
-### Option 4: Local Development & Production
-
-#### Development Mode:
 ```bash
 npm install
+```
+
+Copy `.env.example` to `.env` and fill in the values for the integrations you intend to use. Keep private keys and service credentials out of Git. Then run:
+
+```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-#### Production Build & Run:
-```bash
-npm run build
-npm run start
-```
+Build the client and server with `npm run build`; start the bundled server with `npm start`. Run the TypeScript check using `npm run lint`.
 
----
+## Important implementation notes
 
-### Option 5: Split Architecture (Static Netlify Frontend + Render Backend)
-If you want to host the frontend on Netlify while hosting the Node.js WebSocket backend on Render/Railway:
-1. In Netlify Site Settings > **Environment variables**, set:
-   - `VITE_API_URL` = `https://your-backend-service.onrender.com`
-   - `VITE_WS_URL` = `wss://your-backend-service.onrender.com/ws`
-2. Redeploy the Netlify site. The frontend will communicate with your live WebSocket backend.
+Review `server.ts`, `firestore.rules`, and the deployment configuration before exposing the app publicly. The current server keeps room/session data in process memory, so state is not durable across restarts or multiple server instances. The repository dependencies alone do not establish end-to-end encryption; do not use the app for sensitive communication without implementing and independently reviewing a suitable encryption and security model.
+
+## Main directories
+
+- `src/` — client application
+- `public/` and `assets/` — static assets
+- `server.ts` — API and WebSocket server
+- `firestore.rules` — Firestore access rules
